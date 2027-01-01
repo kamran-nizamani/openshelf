@@ -60,7 +60,8 @@ export const bookMetaSchema = z.object({
   publisher: z.string().trim().max(200).optional().or(z.literal("").transform(() => undefined)),
   licenseType: z.enum(LICENSE_TYPES, { error: "Choose a licence type" }),
   licenseEvidence: z.string().trim().min(10, "Provide licence evidence or permission details (10+ characters)").max(2000),
-  allowDownload: z.coerce.boolean().default(true),
+  // Forms normalize their checkbox to a boolean; JSON must state the choice explicitly.
+  allowDownload: z.boolean(),
   rightsConfirmed: z.literal(true, { error: "You must confirm you have the right to distribute this book" }),
 });
 
